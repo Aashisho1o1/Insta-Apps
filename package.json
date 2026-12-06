@@ -1,0 +1,28 @@
+{
+  "name": "instant-apps-concierge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "preview": "vite preview",
+    "prebuild": "node scripts/copy-sdk-assets.mjs",
+    "predev": "node scripts/copy-sdk-assets.mjs"
+  },
+  "dependencies": {
+    "@arcgis/common-components": "5.2.12",
+    "@arcgis/core": "5.2.12",
+    "@arcgis/map-components": "5.2.12",
+    "@esri/calcite-components": "5.2.2"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "7.3.1",
+    "webmcp-types": "0.2.1"
+  }
+}

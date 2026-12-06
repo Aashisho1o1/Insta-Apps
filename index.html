@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A map-aware guide for the ArcGIS Instant Apps Sidebar template." />
+    <title>Sidebar Concierge</title>
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Sidebar Concierge</h1>
+      <fieldset class="bridge-controls" id="bridge-controls" hidden>
+        <legend class="visually-hidden">Browser tool</legend>
+        <label><input id="enable-webmcp" type="checkbox" checked /> WebMCP</label>
+        <output id="bridge-status" role="status"></output>
+      </fieldset>
+    </header>
+
+    <main class="workspace">
+      <aside class="settings" aria-labelledby="settings-heading">
+        <h2 id="settings-heading">Configure Sidebar</h2>
+
+        <div class="fixture">
+          <label for="map-fixture">Preview map</label>
+          <select id="map-fixture">
+            <option value="grouped">Grouped layers</option>
+            <option value="flat">Flat layers</option>
+          </select>
+        </div>
+
+        <section class="guide" aria-label="Setting guide">
+          <p>How do I make folders open automatically?</p>
+          <calcite-button id="guide-button">Guide me</calcite-button>
+          <p id="guide-result" role="status"></p>
+        </section>
+
+        <details id="layer-list-settings">
+          <summary>Layer list</summary>
+          <div id="expand-group-row" class="setting">
+            <label>
+              <input id="expand-group" type="checkbox" aria-describedby="expand-help" />
+              Expand group
+            </label>
+            <p id="expand-help">Open group layers when the layer list loads.</p>
+          </div>
+        </details>
+      </aside>
+
+      <section class="preview" aria-labelledby="preview-heading">
+        <div class="preview-header">
+          <h2 id="preview-heading">App preview</h2>
+          <span>Sample data · Redlands, CA</span>
+        </div>
+        <arcgis-map id="map" center="-117.1825, 34.0556" scale="65000">
+          <arcgis-layer-list id="layer-list" slot="top-right"></arcgis-layer-list>
+        </arcgis-map>
+        <p id="preview-error" role="status" hidden>Map preview unavailable. You can still try the setting guide.</p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

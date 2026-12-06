@@ -1,0 +1,92 @@
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #172e35;
+  background: #eef2f0;
+  --line: #d5dfdb;
+  --muted: #405761;
+  --focus: #075a9c;
+  --calcite-color-brand: #176859;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.35rem; }
+h2 { font-size: 1rem; }
+
+.app-header,
+.preview-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  background: white;
+  border-block-end: 1px solid var(--line);
+}
+
+.app-header { padding: 1rem clamp(1rem, 4vw, 3rem); }
+.preview-header { padding: 0.75rem 1rem; }
+.preview-header span, #bridge-status, #expand-help { color: var(--muted); font-size: 0.875rem; }
+
+.bridge-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr);
+  gap: 1rem;
+  width: min(94%, 80rem);
+  margin: 1.25rem auto;
+}
+
+.settings, .preview {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+.settings { align-self: start; padding: 1rem; }
+.preview { overflow: hidden; }
+.fixture, .guide, details { margin-block-start: 1rem; }
+
+.fixture label, .fixture select { display: block; }
+.fixture select {
+  width: 100%;
+  margin-block-start: 0.25rem;
+  padding: 0.5rem;
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #819a94;
+  border-radius: 0.375rem;
+}
+
+.guide { padding: 0.875rem; background: #edf5f2; border-radius: 0.5rem; }
+.guide calcite-button { margin-block-start: 0.65rem; }
+#guide-result { font-size: 0.875rem; margin-block-start: 0.65rem; }
+#guide-result:empty { margin: 0; }
+
+details { border-block-start: 1px solid var(--line); }
+summary { padding-block: 0.8rem; cursor: pointer; font-weight: 600; }
+.setting { padding: 0.65rem; border-radius: 0.375rem; }
+.setting label { display: flex; align-items: center; gap: 0.5rem; }
+#expand-help { margin-block-start: 0.25rem; }
+.setting[data-guided] { outline: 2px solid var(--focus); background: #eff6fb; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+input[type="checkbox"] { accent-color: #176859; }
+
+arcgis-map { display: block; height: clamp(23rem, 68vh, 46rem); background: #e7eeeb; }
+#preview-error { padding: 0.75rem 1rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 48rem) {
+  .workspace { grid-template-columns: 1fr; }
+}
