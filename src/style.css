@@ -98,7 +98,21 @@ h2 { font-size: 1rem; font-weight: 650; }
   border-radius: 0.8rem;
 }
 .ask-label { font-size: 0.75rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-.guide .question { margin-block: 0.2rem 0.8rem; font-weight: 650; line-height: 1.35; }
+.ask { display: grid; gap: 0.5rem; }
+#ask-input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #cfe5dd;
+  border-radius: 0.55rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+#ask-input::placeholder { color: #8a9ca1; }
+#ask-input:hover { border-color: var(--brand); }
+#ask-input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgb(23 104 89 / 0.18); }
+.guide-asked { margin-block-end: 0.4rem; font-size: 0.8rem; font-style: italic; color: var(--muted); }
 .guide calcite-button { margin-block-start: 0.2rem; }
 #guide-result:not(:empty) {
   margin-block-start: 0.8rem;

@@ -31,9 +31,11 @@
         <h2 id="settings-heading">Configure Sidebar</h2>
 
         <section class="guide" aria-label="Setting guide">
-          <p class="ask-label">Ask the Concierge</p>
-          <p class="question">How can residents find the nearest hospital?</p>
-          <calcite-button id="guide-button" width="full" icon-start="lightbulb">Guide me</calcite-button>
+          <form id="ask-form" class="ask">
+            <label class="ask-label" for="ask-input">Ask the Concierge</label>
+            <input id="ask-input" type="text" placeholder="Show me the nearest hospital" autocomplete="off" spellcheck="false" />
+            <calcite-button id="guide-button" width="full" icon-start="lightbulb">Guide me</calcite-button>
+          </form>
           <div id="guide-result" role="status"></div>
         </section>
 

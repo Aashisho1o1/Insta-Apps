@@ -17,7 +17,7 @@ Open the localhost URL printed by Vite. The preview uses sample graphics, locall
 
 ## Try it in 45 seconds
 
-1. Click **Guide me**. The guide confirms the map has a **Hospitals** layer, opens **Tools**, and focuses **Buffer**.
+1. Type a question such as *show me the nearest hospital* and press **Enter** or click **Guide me**. Matching is keyword-based and tolerates typos, so it works offline. The guide confirms the map has a **Hospitals** layer, opens **Tools**, and focuses **Buffer**.
 2. Press **Space** to turn it on. The guide moves to step 3.
 3. Click the map. The preview draws a 2-mile buffer and lists hospitals inside it, nearest first. Change **Within** to see the answer when none are in range.
 

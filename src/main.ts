@@ -5,7 +5,7 @@ import "@esri/calcite-components/components/calcite-button";
 import "./style.css";
 
 import type { ArcgisMap } from "@arcgis/map-components/components/arcgis-map";
-import { resolveNearestHospital } from "./guide";
+import { matchIntent, resolveNearestHospital } from "./guide";
 import { createPreview } from "./map";
 import { ConciergeBridge } from "./webmcp";
 
@@ -34,8 +34,11 @@ const bufferResults = element("buffer-results");
 const previewSection = element("preview-heading").closest("section")!;
 const result = element("guide-result");
 const guideButton = element("guide-button");
+const askForm = element<HTMLFormElement>("ask-form");
+const askInput = element<HTMLInputElement>("ask-input");
 
 let guideActive = false;
+let askedQuestion = "";
 let lastClick: { lon: number; lat: number } | null = null;
 
 function clearGuides() {
@@ -60,6 +63,7 @@ function guideToNearestHospital(moveFocus = true) {
     steps.append(item);
   }
   result.replaceChildren(
+    ...(askedQuestion ? [create("p", `You asked: “${askedQuestion}”`, "guide-asked")] : []),
     create("p", guidance.message, "guide-message"),
     ...(guidance.steps.length ? [steps] : []),
     create("p", guidance.tip, "guide-tip"),
@@ -110,7 +114,33 @@ function resetBuffer() {
   bufferResults.replaceChildren();
 }
 
-guideButton.addEventListener("click", () => guideToNearestHospital());
+/** Reads the typed question, then runs the matching guide or explains what it can do. */
+function ask() {
+  if (!askInput.value.trim()) askInput.value = askInput.placeholder;
+  const question = askInput.value.trim();
+
+  askedQuestion = question;
+  if (matchIntent(question) === "nearest_hospital") {
+    guideToNearestHospital();
+    return;
+  }
+
+  guideActive = false;
+  clearGuides();
+  result.replaceChildren(
+    create("p", `You asked: “${question}”`, "guide-asked"),
+    create("p", "I can't help with that one yet. Right now I can guide you to help residents find the nearest hospital.", "guide-message"),
+    create("p", "Try: “Show me the nearest hospital”", "guide-tip"),
+  );
+}
+
+guideButton.addEventListener("click", ask);
+askInput.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" || event.isComposing) return;
+  event.preventDefault();
+  ask();
+});
+askForm.addEventListener("submit", (event) => event.preventDefault());
 
 bufferTool.addEventListener("change", () => {
   bufferPanel.hidden = !bufferTool.checked;
