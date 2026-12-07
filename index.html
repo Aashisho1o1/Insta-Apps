@@ -8,7 +8,17 @@
   </head>
   <body>
     <header class="app-header">
-      <h1>Sidebar Concierge</h1>
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3 2.5 8 12 13l9.5-5L12 3Z" />
+          <path d="m2.5 12 9.5 5 9.5-5" />
+          <path d="m2.5 16 9.5 5 9.5-5" />
+        </svg>
+        <div>
+          <h1>Sidebar Concierge</h1>
+          <p class="tagline">A map-aware setup guide for ArcGIS Instant Apps</p>
+        </div>
+      </div>
       <fieldset class="bridge-controls" id="bridge-controls" hidden>
         <legend class="visually-hidden">Browser tool</legend>
         <label><input id="enable-webmcp" type="checkbox" checked /> WebMCP</label>
@@ -29,9 +39,10 @@
         </div>
 
         <section class="guide" aria-label="Setting guide">
-          <p>How do I make folders open automatically?</p>
-          <calcite-button id="guide-button">Guide me</calcite-button>
-          <p id="guide-result" role="status"></p>
+          <p class="ask-label">Ask the Concierge</p>
+          <p class="question">How can residents find the nearest hospital?</p>
+          <calcite-button id="guide-button" width="full" icon-start="lightbulb">Guide me</calcite-button>
+          <div id="guide-result" role="status"></div>
         </section>
 
         <details id="layer-list-settings">
@@ -41,7 +52,18 @@
               <input id="expand-group" type="checkbox" aria-describedby="expand-help" />
               Expand group
             </label>
-            <p id="expand-help">Open group layers when the layer list loads.</p>
+            <p id="expand-help" class="help">Open group layers when the layer list loads.</p>
+          </div>
+        </details>
+
+        <details id="tools-settings">
+          <summary>Tools</summary>
+          <div id="buffer-row" class="setting">
+            <label>
+              <input id="buffer-tool" type="checkbox" aria-describedby="buffer-help" />
+              Buffer
+            </label>
+            <p id="buffer-help" class="help">Let viewers click the map to see what's within a distance.</p>
           </div>
         </details>
       </aside>
@@ -53,6 +75,21 @@
         </div>
         <arcgis-map id="map" center="-117.1825, 34.0556" scale="65000">
           <arcgis-layer-list id="layer-list" slot="top-right"></arcgis-layer-list>
+          <div id="buffer-panel" class="buffer-panel" slot="bottom-left" hidden>
+            <div class="buffer-head">
+              <strong>Buffer</strong>
+              <label>Within
+                <select id="buffer-radius">
+                  <option value="1">1 mi</option>
+                  <option value="2" selected>2 mi</option>
+                  <option value="3">3 mi</option>
+                  <option value="5">5 mi</option>
+                </select>
+              </label>
+            </div>
+            <p id="buffer-hint">Click the map where a resident is.</p>
+            <ol id="buffer-results"></ol>
+          </div>
         </arcgis-map>
         <p id="preview-error" role="status" hidden>Map preview unavailable. You can still try the setting guide.</p>
       </section>

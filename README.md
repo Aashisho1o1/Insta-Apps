@@ -1,6 +1,6 @@
 # Sidebar Concierge
 
-A small, independent prototype for ArcGIS Instant Apps authors. It answers one question: **How do I make folders open automatically?** The answer depends on whether the current map contains group layers.
+A small, independent prototype for ArcGIS Instant Apps authors. It answers one question: **How can residents find the nearest hospital?** It checks the author's map first, then guides them step by step to Sidebar's Buffer tool and a test in the preview. For directions as well, it points to the Nearby template.
 
 ## Run locally
 
@@ -11,13 +11,13 @@ npm ci
 npm run dev
 ```
 
-Open the localhost URL printed by Vite. The preview uses sample graphics and locally served SDK assets. It requires no ArcGIS account, API key, or map service.
+Open the localhost URL printed by Vite. The preview uses sample graphics, locally served SDK assets and Esri's public basemap tiles. It requires no ArcGIS account or API key. Offline, the basemap is blank, but the guide and the distance search still work.
 
 ## Try it in 45 seconds
 
-1. Keep **Grouped layers** selected and click **Guide me**. The guide opens **Layer list** and focuses **Expand group**.
-2. Press **Space** to turn it on. **Emergency facilities** opens in the preview's real ArcGIS Layer List. The guide itself only navigates and explains.
-3. Choose **Flat layers** and click **Guide me** again. The same question now explains the missing group-layer prerequisite.
+1. Click **Guide me**. The guide confirms the map has a **Hospitals** layer, opens **Tools**, and focuses **Buffer**.
+2. Press **Space** to turn it on. The guide moves to step 3.
+3. Click the map. The preview draws a 2-mile buffer and lists hospitals inside it, nearest first. Change **Within** to see the answer when none are in range.
 
 ### Try the browser tool
 
@@ -28,15 +28,15 @@ const [tool] = await document.modelContext.getTools();
 await document.modelContext.executeTool(tool, {});
 ```
 
-Run it on both maps. Uncheck **WebMCP** and run `await document.modelContext.getTools()` again to observe the tool's removal. The checkbox mounts or removes the bridge. The bridge owns the registration's abort signal.
+ Uncheck **WebMCP** and run `await document.modelContext.getTools()` again to observe the tool's removal. The checkbox mounts or removes the bridge. The bridge owns the registration's abort signal.
 
 ## Where to look
 
 | File | Responsibility |
 | --- | --- |
-| `src/guide.ts` | One rule and its two outcomes |
+| `src/guide.ts` | The step-by-step guide, as a pure function of map state |
 | `src/main.ts` | Shared guide action, result, and keyboard focus |
-| `src/map.ts` | Map fixtures and Layer List preview |
+| `src/map.ts` | Map fixtures, Layer List preview, and buffer search |
 | `src/webmcp.ts` | One native WebMCP tool and its lifecycle |
 | `src/sdk-assets.ts` | Local SDK asset paths |
 

@@ -1,5 +1,11 @@
+export interface ConciergeTool {
+  name: string;
+  description: string;
+  run: () => object;
+}
+
 export class ConciergeBridge extends HTMLElement {
-  guide!: () => object;
+  tools: ConciergeTool[] = [];
   report!: (status: string) => void;
   #registration?: AbortController;
 
@@ -22,16 +28,18 @@ export class ConciergeBridge extends HTMLElement {
     this.report("Connecting…");
 
     try {
-      await context.registerTool({
-        name: "guide_to_expand_group",
-        description: "Help a Sidebar author open layer folders automatically. Checks the current map for group layers, then opens and focuses Expand group when it applies. The author operates the switch.",
-        inputSchema: { type: "object", properties: {}, additionalProperties: false },
-        execute: (_input, execution) => {
-          signal.throwIfAborted();
-          execution?.signal?.throwIfAborted();
-          return this.guide();
-        },
-      }, { signal });
+      for (const tool of this.tools) {
+        await context.registerTool({
+          name: tool.name,
+          description: tool.description,
+          inputSchema: { type: "object", properties: {}, additionalProperties: false },
+          execute: (_input, execution) => {
+            signal.throwIfAborted();
+            execution?.signal?.throwIfAborted();
+            return tool.run();
+          },
+        }, { signal });
+      }
       if (!signal.aborted) this.report("Ready");
     } catch (error) {
       if (signal.aborted) return;
