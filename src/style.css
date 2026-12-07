@@ -88,32 +88,7 @@ h2 { font-size: 1rem; font-weight: 650; }
 .settings { align-self: start; padding: 1.25rem; }
 .preview { align-self: start; overflow: hidden; transition: box-shadow 0.3s, border-color 0.3s; }
 .preview[data-guided] { border-color: var(--focus); box-shadow: 0 0 0 3px rgb(10 111 194 / 0.25), var(--card-shadow); }
-.fixture, .guide, details { margin-block-start: 1.1rem; }
-
-/* Map picker */
-.fixture label {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 650;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-}
-.fixture select {
-  display: block;
-  width: 100%;
-  margin-block-start: 0.35rem;
-  padding: 0.6rem 2.2rem 0.6rem 0.75rem;
-  font: inherit;
-  color: inherit;
-  background: #f7faf9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2352666d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.7rem center / 1rem;
-  border: 1px solid #cfdad6;
-  border-radius: 0.6rem;
-  appearance: none;
-  cursor: pointer;
-  transition: border-color 0.15s, background-color 0.15s;
-}
-.fixture select:hover { border-color: var(--brand); background-color: white; }
+.guide, details { margin-block-start: 1.1rem; }
 
 /* Guide card */
 .guide {

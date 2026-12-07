@@ -4,12 +4,10 @@ import ArcGISMap from "@arcgis/core/Map.js";
 import Point from "@arcgis/core/geometry/Point.js";
 import Polygon from "@arcgis/core/geometry/Polygon.js";
 import GraphicsLayer from "@arcgis/core/layers/GraphicsLayer.js";
-import GroupLayer from "@arcgis/core/layers/GroupLayer.js";
 import WebTileLayer from "@arcgis/core/layers/WebTileLayer.js";
 import SimpleFillSymbol from "@arcgis/core/symbols/SimpleFillSymbol.js";
 import SimpleMarkerSymbol from "@arcgis/core/symbols/SimpleMarkerSymbol.js";
 import type { ArcgisMap } from "@arcgis/map-components/components/arcgis-map";
-import type { ArcgisLayerList } from "@arcgis/map-components/components/arcgis-layer-list";
 
 type Place = [longitude: number, latitude: number, name: string];
 
@@ -67,7 +65,7 @@ function circle(lon: number, lat: number, miles: number) {
 
 export interface HospitalResult { name: string; miles: number; inside: boolean }
 
-export function createPreview(mapElement: ArcgisMap, layerList: ArcgisLayerList) {
+export function createPreview(mapElement: ArcgisMap) {
   // Light street basemap: no API key needed. If offline, tiles simply don't
   // load and the sample layers and guide keep working on the plain background.
   const esriTiles = (service: string) => new WebTileLayer({
@@ -78,32 +76,14 @@ export function createPreview(mapElement: ArcgisMap, layerList: ArcgisLayerList)
     baseLayers: [esriTiles("Canvas/World_Light_Gray_Base")],
     referenceLayers: [esriTiles("Canvas/World_Light_Gray_Reference")],
   });
-  const map = new ArcGISMap({ basemap });
-  let expandGroups = false;
-
-  function loadFixture(grouped: boolean) {
-    const hospitals = pointLayer("Hospitals", "#a6294d", HOSPITALS);
-    const fireStations = pointLayer("Fire stations", "#a34d12", FIRE_STATIONS);
-    const shelters = pointLayer("Shelters", "#1a6b86", SHELTERS);
-    const emergencyLayers = grouped
-      ? [new GroupLayer({ title: "Emergency facilities", layers: [hospitals, fireStations] })]
-      : [hospitals, fireStations];
-
-    // Reuse the same map and view while changing the operational layers.
-    map.removeAll();
-    map.addMany([...emergencyLayers, shelters]);
-  }
-
-  layerList.listItemCreatedFunction = ({ item }) => {
-    if (item.layer?.type === "group") item.open = expandGroups;
-  };
-
-  function setExpandGroups(value: boolean) {
-    expandGroups = value;
-    for (const item of layerList.operationalItems ?? []) {
-      if (item.layer?.type === "group") item.open = value;
-    }
-  }
+  const map = new ArcGISMap({
+    basemap,
+    layers: [
+      pointLayer("Hospitals", "#a6294d", HOSPITALS),
+      pointLayer("Fire stations", "#a34d12", FIRE_STATIONS),
+      pointLayer("Shelters", "#1a6b86", SHELTERS),
+    ],
+  });
 
   function hospitalsLayer() {
     return map.allLayers.find((layer) => layer.title === "Hospitals" && layer.type === "graphics") as GraphicsLayer | undefined;
@@ -144,15 +124,11 @@ export function createPreview(mapElement: ArcgisMap, layerList: ArcgisLayerList)
     return results.map(({ name, miles: distance, inside }) => ({ name, miles: distance, inside }));
   }
 
-  loadFixture(true);
   mapElement.map = map;
 
   return {
-    loadFixture,
-    setExpandGroups,
     findHospitalLayer,
     bufferAt,
     clearBuffer: () => mapElement.graphics.removeAll(),
-    hasGroupLayers: () => map.layers.some((layer) => layer.type === "group"),
   };
 }

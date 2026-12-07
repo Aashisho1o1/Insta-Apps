@@ -5,7 +5,6 @@ import "@esri/calcite-components/components/calcite-button";
 import "./style.css";
 
 import type { ArcgisMap } from "@arcgis/map-components/components/arcgis-map";
-import type { ArcgisLayerList } from "@arcgis/map-components/components/arcgis-layer-list";
 import { resolveNearestHospital } from "./guide";
 import { createPreview } from "./map";
 import { ConciergeBridge } from "./webmcp";
@@ -24,9 +23,7 @@ function create(tag: string, text: string, className?: string) {
 }
 
 const map = element<ArcgisMap>("map");
-const preview = createPreview(map, element<ArcgisLayerList>("layer-list"));
-const fixture = element<HTMLSelectElement>("map-fixture");
-const expandGroup = element<HTMLInputElement>("expand-group");
+const preview = createPreview(map);
 const tools = element<HTMLDetailsElement>("tools-settings");
 const bufferTool = element<HTMLInputElement>("buffer-tool");
 const bufferRow = element("buffer-row");
@@ -113,18 +110,7 @@ function resetBuffer() {
   bufferResults.replaceChildren();
 }
 
-function loadSelectedFixture() {
-  preview.loadFixture(fixture.value === "grouped");
-  expandGroup.disabled = !preview.hasGroupLayers();
-  result.textContent = "";
-  guideActive = false;
-  clearGuides();
-  resetBuffer();
-}
-
-fixture.addEventListener("change", loadSelectedFixture);
 guideButton.addEventListener("click", () => guideToNearestHospital());
-expandGroup.addEventListener("change", () => preview.setExpandGroups(expandGroup.checked));
 
 bufferTool.addEventListener("change", () => {
   bufferPanel.hidden = !bufferTool.checked;

@@ -1,5 +1,7 @@
 # Sidebar Concierge
 
+**[Try the live demo →](https://aashisho1o1.github.io/Insta-Apps/)**
+
 A small, independent prototype for ArcGIS Instant Apps authors. It answers one question: **How can residents find the nearest hospital?** It checks the author's map first, then guides them step by step to Sidebar's Buffer tool and a test in the preview. For directions as well, it points to the Nearby template.
 
 ## Run locally
@@ -36,7 +38,7 @@ await document.modelContext.executeTool(tool, {});
 | --- | --- |
 | `src/guide.ts` | The step-by-step guide, as a pure function of map state |
 | `src/main.ts` | Shared guide action, result, and keyboard focus |
-| `src/map.ts` | Map fixtures, Layer List preview, and buffer search |
+| `src/map.ts` | Sample map, Layer List preview, and buffer search |
 | `src/webmcp.ts` | One native WebMCP tool and its lifecycle |
 | `src/sdk-assets.ts` | Local SDK asset paths |
 

@@ -30,31 +30,12 @@
       <aside class="settings" aria-labelledby="settings-heading">
         <h2 id="settings-heading">Configure Sidebar</h2>
 
-        <div class="fixture">
-          <label for="map-fixture">Preview map</label>
-          <select id="map-fixture">
-            <option value="grouped">Grouped layers</option>
-            <option value="flat">Flat layers</option>
-          </select>
-        </div>
-
         <section class="guide" aria-label="Setting guide">
           <p class="ask-label">Ask the Concierge</p>
           <p class="question">How can residents find the nearest hospital?</p>
           <calcite-button id="guide-button" width="full" icon-start="lightbulb">Guide me</calcite-button>
           <div id="guide-result" role="status"></div>
         </section>
-
-        <details id="layer-list-settings">
-          <summary>Layer list</summary>
-          <div id="expand-group-row" class="setting">
-            <label>
-              <input id="expand-group" type="checkbox" aria-describedby="expand-help" />
-              Expand group
-            </label>
-            <p id="expand-help" class="help">Open group layers when the layer list loads.</p>
-          </div>
-        </details>
 
         <details id="tools-settings">
           <summary>Tools</summary>
